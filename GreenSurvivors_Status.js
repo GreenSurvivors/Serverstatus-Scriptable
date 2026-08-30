@@ -119,7 +119,7 @@ async function fetchServerStatus() {
 async function loadPlayerHeads(players) {
   heads = new Map()
   for (player of players) {
-    let icon = await getPlayerhead(player, 16)
+    let icon = await getPlayerhead(player, 32)
     heads.set(player, icon)
   }
   return heads
@@ -182,7 +182,8 @@ async function createPlayerList(view) {
  */
 async function getPlayerhead(player, size) {
   try {
-      let imageUrl = "https://cravatar.eu/helmavatar/" + player + "/" + size + ".png"
+	  let imageUrl = "https://api.greensurvivors.de/v1/head/" + player + "/" + size
+      // let imageUrl = "https://cravatar.eu/helmavatar/" + player + "/" + size + ".png"
       let iconImage = loadImageWithCache(imageUrl, player, 7)
       return iconImage
   } catch (e) {
